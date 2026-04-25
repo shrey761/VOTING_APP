@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting DApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🗳 Voting DApp</h1>
+
+  <!-- Wallet -->
+  <button onclick="connectWallet()">Connect Wallet</button>
+  <p id="wallet"></p>
+
+  <!-- Candidates -->
+  <div class="card">
+    <h3>Alice</h3>
+    <p id="aliceVotes">Votes: --</p>
+    <button id="voteAlice" onclick="vote(1)">Vote</button>
+  </div>
+
+  <div class="card">
+    <h3>Bob</h3>
+    <p id="bobVotes">Votes: --</p>
+    <button id="voteBob" onclick="vote(2)">Vote</button>
+  </div>
+
+  <!-- Results -->
+  <h3>📊 Results</h3>
+  <div class="bar">
+    <div id="aliceBar" class="fill"></div>
+  </div>
+  <div class="bar">
+    <div id="bobBar" class="fill"></div>
+  </div>
+
+  <!-- Winner -->
+  <h3 id="winner"></h3>
+
+  <!-- Status -->
+  <p id="status"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
