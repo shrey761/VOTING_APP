@@ -1,7 +1,9 @@
 let contract;
 let signer;
+let userAddress;
 console.log("APP JS LOADED ✅");
-const contractAddress = "0x6F2ec21a20eabf79F611524e81bbE9697E50b639";
+const adminAddress = "0xcc2402F496E4BE80C99a041f976f1588fCCF30Ed";
+const contractAddress = "0x87135AF340B9440e730a52f23241D12606317889";
 const abi =[
 	{
 		"inputs": [],
@@ -83,6 +85,8 @@ const abi =[
 		"type": "function"
 	}
 ]
+c// ✅ FIXED: const keyword
+
 async function connectWallet() {
     try {
         if (!window.ethereum) {
@@ -94,10 +98,9 @@ async function connectWallet() {
         try {
             await window.ethereum.request({
                 method: "wallet_switchEthereumChain",
-                params: [{ chainId: "0xaa36a7" }] // Sepolia chainId
+                params: [{ chainId: "0xaa36a7" }]
             });
         } catch (switchError) {
-            // If Sepolia is not added
             if (switchError.code === 4902) {
                 await window.ethereum.request({
                     method: "wallet_addEthereumChain",
@@ -118,7 +121,6 @@ async function connectWallet() {
             }
         }
 
-        // 👉 YOUR ORIGINAL CODE (UNCHANGED)
         const accounts = await window.ethereum.request({
             method: "eth_requestAccounts"
         });
@@ -133,11 +135,19 @@ async function connectWallet() {
 
         document.getElementById("status").innerText = "Connected ✅";
 
+        // ✅ ROLE CHECK
+        if (accounts[0].toLowerCase() === adminAddress.toLowerCase()) {
+            showAdminUI();
+        } else {
+            showVoterUI();
+        }
+
         loadVotes();
         checkIfVoted(accounts[0]);
 
     } catch (err) {
         console.error(err);
+        alert("Connection failed");
     }
 }
 
@@ -158,8 +168,7 @@ async function vote(id) {
     }
 }
 
-
-// ✅ YOUR EXISTING CODE (KEEP AS IS)
+// ✅ LOAD VOTES
 async function loadVotes() {
     try {
         const alice = await contract.candidates(1);
@@ -179,6 +188,7 @@ async function loadVotes() {
     }
 }
 
+// ✅ GRAPH
 function updateGraph(a, b) {
     let total = a + b || 1;
 
@@ -189,6 +199,7 @@ function updateGraph(a, b) {
         (b / total * 100) + "%";
 }
 
+// ✅ WINNER
 function showWinner(a, b) {
     if (a > b) {
         document.getElementById("winner").innerText = "🏆 Alice is leading";
@@ -199,6 +210,7 @@ function showWinner(a, b) {
     }
 }
 
+// ✅ CHECK VOTED
 async function checkIfVoted(address) {
     try {
         const voted = await contract.hasVoted(address);
@@ -212,12 +224,39 @@ async function checkIfVoted(address) {
     }
 }
 
+// ✅ DISABLE BUTTONS
 function disableVoting() {
     document.getElementById("voteAlice").disabled = true;
     document.getElementById("voteBob").disabled = true;
 }
 
+// ✅ ADMIN UI
+function showAdminUI() {
+    document.getElementById("adminUI").style.display = "block";
+    document.getElementById("voterUI").style.display = "none";
+}
 
-// ✅ GLOBAL EXPORT (LAST LINE)
+// ✅ VOTER UI
+function showVoterUI() {
+    document.getElementById("adminUI").style.display = "none";
+    document.getElementById("voterUI").style.display = "block";
+}
+
+// ✅ ADMIN FUNCTIONS
+async function getResults() {
+    const alice = await contract.candidates(1);
+    const bob = await contract.candidates(2);
+
+    document.getElementById("adminResult").innerText =
+        "Alice: " + alice.voteCount + " | Bob: " + bob.voteCount;
+}
+
+async function resetVotes() {
+    const tx = await contract.resetVotes();
+    await tx.wait();
+    alert("Votes reset!");
+}
+
+// ✅ EXPORT
 window.connectWallet = connectWallet;
 window.vote = vote;

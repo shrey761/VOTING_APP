@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+
+    <!-- Ethers -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+    <!-- STYLE -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #5f73ff, #a66cff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #6c7bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4f5fff;
+        }
+
+        #wallet {
+            margin-top: 10px;
+            font-size: 14px;
+            word-break: break-all;
+        }
+
+        #status {
+            margin-top: 5px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f3f3f3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🛠 Admin Panel</h2>
+
+    <button onclick="connectWallet()">Connect Wallet</button>
+
+    <p id="wallet"></p>
+    <p id="status"></p>
+
+    <br>
+
+    <button onclick="getResults()">View Results</button>
+    <button onclick="resetVotes()">Reset Votes</button>
+
+    <div class="result-box">
+        <h3 id="adminResult">Results will appear here</h3>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
